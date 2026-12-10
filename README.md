@@ -1,69 +1,68 @@
-# 7b) Implemenatation of go-back-n protocol - Selective repeat
+# 7b) Implementation of Go-Back-N Protocol - Selective Repeat
 
-📡 Implementation of Go-Back-N Protocol – Selective Repeat
-
-🎯 Aim
-
+## 🎯 Aim
 To write and execute a program for the Go-Back-N protocol using the Selective Repeat technique.
 
-🛠️ Equipments Required
+## 🛠️ Equipments Required
+- Personal Computer
+- C Compiler (`gcc` / Code::Blocks)
 
-• 	Personal Computer
+## 📋 Procedure
+1. Open a new C file in Code::Blocks (or any C IDE) and type the program.
+2. Save the file as [`selective_repeat.c`](./selective_repeat.c).
+3. Compile and run the program.
+4. Enter the number of frames, content for each frame, and the frame number with no ACK.
+5. Verify that only the unacknowledged frame is selectively retransmitted and acknowledged.
 
-• 	Turbo C Compiler
+## 💻 Program
+> Source File: [`selective_repeat.c`](./selective_repeat.c)
 
-📋 Procedure
-1. 	Connect two computers in a Wired/Wireless LAN.
-2. 	Ensure both computers are on the same network and can ping each other.
-3. 	Open a new C file in Code::Blocks or any C IDE and type the program.
-4. 	Navigate to:
-Project -> Properties -> Project Build Options -> Linker Settings
-Add: netproto and pthread
-5. 	Execute the program on both server and client machines.
-6. 	Enter the following:
-• 	IP address of the remote machine
-• 	Port address of both local and remote machines
-• 	Error rate
-7. 	Choose the file and verify the Go-Back-N protocol operation.
-
-💻 Program
-
+```c
 #include <stdio.h>
 
-void main() {
-    
+int main(void) {
     int i, j, n;
-    printf("GO BACK N ARQ\n");
+
+    printf("GO BACK N ARQ - SELECTIVE REPEAT\n");
     printf("Enter number of frames: ");
-    scanf("%d", &n);
+    fflush(stdout);
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Invalid number of frames.\n");
+        return 1;
+    }
 
-    char frame[n][10];
-
+    char frame[n + 1][50];
     for (i = 1; i <= n; i++) {
         printf("Content for frame %d: ", i);
-        scanf("%s", frame[i]);
+        fflush(stdout);
+        scanf("%49s", frame[i]);
     }
 
     printf("Enter frame number with no ACK: ");
-    scanf("%d", &j);
+    fflush(stdout);
+    if (scanf("%d", &j) != 1) {
+        return 1;
+    }
 
     for (i = 1; i <= n; i++) {
-        if (i != j)
-            printf("\nSending frame %d\nFRAME ACKNOWLEDGED...\n", i);
+        if (i != j) {
+            printf("\nSending frame %d\nFRAME ACKNOWLEDGED....\n", i);
+        }
     }
 
-    if (j <= n) {
-        printf("No Acknowledgement for frame %d...\n", j);
-        printf("Resending... Content from frame %d: %s\n\n", j, frame[j]);
+    if (j >= 1 && j <= n) {
+        printf("\nNo Acknowledgement for frame %d...\n", j);
+        printf("Resending... Content from frame %d: %s\n", j, frame[j]);
+        printf("\nSending frame %d\nFRAME ACKNOWLEDGED....\n", j);
     }
 
-    printf("\nSending frame %d\nFRAME ACKNOWLEDGED...\n", j);
-    printf("\n\nALL FRAMES RECEIVED SUCCESSFULLY\n\n");
+    printf("\nALL FRAMES RECEIVED SUCCESSFULLY\n");
+    return 0;
 }
+```
 
-🖥️ Sample Output
-<img width="1236" height="1108" alt="code block 2" src="https://github.com/user-attachments/assets/49621d52-6eda-4d7e-85e0-49a6ad75a1d6" />
+## 🖥️ Output
+![Selective Repeat Output](./exp7b_output.png)
 
-✅ Result
-
-Thus, the Go-Back-N protocol using Selective Repeat was successfully implemented and verified.
+## ✅ Result
+Thus, the Selective Repeat technique was successfully implemented, compiled, and verified.
